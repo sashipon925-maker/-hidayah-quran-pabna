@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>১১৪টি সূরা — আল কুরআন</title>
+  <style>
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#f4f7f5; color:#122620; }
+    header { background:#0f6b4f; color:#fff; padding:16px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; }
+    header a { color:#fff; text-decoration:none; background:rgba(255,255,255,.18); padding:6px 10px; border-radius:8px; }
+    main { max-width:980px; margin:16px auto; padding:0 14px 90px; }
+    .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    input, select { padding:9px 12px; border-radius:10px; border:1px solid #c9dcd4; background:#fff; }
+    input { flex:1; min-width:200px; }
+    .list { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; }
+    .item { background:#fff; border:1px solid #d7e5df; border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+    .item:hover { border-color:#0f6b4f; }
+    .ar { font-size:1.3rem; font-weight:700; color:#0f6b4f; }
+    .player { position:fixed; left:0; right:0; bottom:0; background:#122620; color:#fff; padding:10px 16px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>১১৪টি সূরার তালিকা (পাবনা কুরআন হাব)</strong>
+    <a href="index.html">← হাব</a>
+  </header>
+  <main>
+    <div class="bar">
+      <input id="q" placeholder="সূরার নাম বা নম্বর খুঁজুন..." oninput="render()" />
+      <select id="type" onchange="render()">
+        <option value="all">সব সূরা</option>
+        <option value="Meccan">মাক্কী</option>
+        <option value="Medinan">মাদানী</option>
+      </select>
+      <select id="qari" onchange="playCurrent()">
+        <option value="ar.alafasy">মিশারি আলাফাসি</option>
+        <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
+        <option value="ar.abdulbasitmurattal">আব্দুল বাসিত</option>
+      </select>
+    </div>
+    <div class="list" id="list">লোড হচ্ছে...</div>
+  </main>
+  <div class="player">
+    <span id="now">সূরা নির্বাচন করুন</span>
+    <audio id="audio" controls></audio>
+  </div>
+  <script>
+    let surahs = [], current = null;
+    async function init(){
+      const r = await fetch("https://api.alquran.cloud/v1/surah");
+      const j = await r.json();
+      surahs = j.data;
+      render();
+    }
+    function render(){
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const t = document.getElementById("type").value;
+      const filtered = surahs.filter(s =>
+        (t === "all" || s.revelationType === t) &&
+        (!q || String(s.number) === q || s.englishName.toLowerCase().includes(q) || s.name.includes(q))
+      );
+      document.getElementById("list").innerHTML = filtered.map(s => `
+        <div class="item" onclick="selectSurah(${s.number}, '${s.englishName}')">
+          <div><strong>${s.number}. ${s.englishName}</strong><div style="font-size:.82rem;color:#4b635b">${s.revelationType} • ${s.numberOfAyahs} আয়াত</div></div>
+          <div class="ar">${s.name}</div>
+        </div>
+      `).join("");
+    }
+    function selectSurah(n, name){
+      current = { n, name };
+      playCurrent();
+    }
+    function playCurrent(){
+      if(!current) return;
+      const qari = document.getElementById("qari").value;
+      const pad = String(current.n).padStart(3, "0");
+      document.getElementById("now").textContent = `সূরা ${current.n}: ${current.name}`;
+      const audio = document.getElementById("audio");
+      audio.src = `https://download.quranicaudio.com/qdc/${qari === "ar.alafasy" ? "mishaari_raashid_al_afaasee" : qari === "ar.husary" ? "mahmoud_khalil_al_husary" : "abdul_basit_murattal"}/${pad}.mp3`;
+      audio.play().catch(()=>{});
+    }
+    init();
+  </script>
+</body>
+</html>

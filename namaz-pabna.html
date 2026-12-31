@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নামাজ শিক্ষা — পাঁচ ওয়াক্ত রাকাত ও সানা (পাবনা)</title>
+  <style>
+    :root { --bg:#f4f7f5; --card:#fff; --ink:#122620; --muted:#4b635b; --brand:#0f6b4f; --line:#d7e5df; --soft:#eaf5f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:#0f6b4f; color:#fff; padding:16px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; }
+    header a { color:#fff; text-decoration:none; background:rgba(255,255,255,.18); padding:7px 12px; border-radius:8px; font-weight:600; }
+    main { max-width:980px; margin:16px auto; padding:0 14px 50px; display:grid; gap:14px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; }
+    .tabs button { padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink); font-weight:600; cursor:pointer; }
+    .tabs button.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+    h2, h3 { margin:0 0 8px; color:var(--brand); }
+    .muted { color:var(--muted); font-size:.92rem; line-height:1.55; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; }
+    th, td { border:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; font-size:.92rem; }
+    th { background:var(--soft); color:var(--brand); }
+    .ar { font-size:1.45rem; text-align:right; line-height:2.1; color:var(--brand); margin:8px 0; }
+    .box { background:var(--soft); border-radius:12px; padding:12px; margin-top:10px; }
+    .btn { background:var(--brand); color:#fff; border:0; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer; margin-top:8px; }
+    .btn.stop { background:#7a2e2e; }
+    .hide { display:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>নামাজ শিক্ষা — পাঁচ ওয়াক্ত রাকাত ও সানা</strong>
+      <div style="font-size:.85rem;opacity:.9;">বাংলাদেশ • রাজশাহী বিভাগ • পাবনা জেলা</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a href="index.html">← হাব</a>
+      <button class="btn stop" style="margin:0;" onclick="speechSynthesis.cancel()">ভয়েস বন্ধ</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="active" onclick="showTab('rakat',this)">১. পাঁচ ওয়াক্ত রাকাত ও নিয়ম</button>
+      <button onclick="showTab('sana',this)">২. সম্পূর্ণ সানা ও দোয়া</button>
+      <button onclick="showTab('steps',this)">৩. রাকাতে কী পড়তে হবে</button>
+      <button onclick="showTab('kalima',this)">৪. ৬ কালেমা</button>
+    </div>
+
+    <!-- ১. পাঁচ ওয়াক্ত রাকাত -->
+    <section id="tab-rakat" class="card">
+      <h2>পাঁচ ওয়াক্ত নামাজের রাকাত তালিকা (হানাফি)</h2>
+      <p class="muted">মোট দৈনিক ১৭ রাকাত ফরজ (জুমআর দিন যোহরের বদলে জুমআ)।</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ওয়াক্ত</th>
+            <th>মোট রাকাত</th>
+            <th>বিন্যাস</th>
+            <th>কোন রাকাতে কী পড়তে হয়</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ফজর</strong></td>
+            <td>৪ রাকাত</td>
+            <td>২ সুন্নত + ২ ফরজ</td>
+            <td>সব রাকাতে সূরা ফাতিহা + অন্য সূরা/আয়াত।</td>
+          </tr>
+          <tr>
+            <td><strong>যোহর</strong></td>
+            <td>১০ রাকাত</td>
+            <td>৪ সুন্নত + ৪ ফরজ + ২ সুন্নত + ২ নফল</td>
+            <td>সুন্নত ও নফলের সব রাকাতে সূরা + কেরাত। ফরজের ১ম ও ২য় রাকাতে কেরাত; ৩য় ও ৪র্থ রাকাতে শুধু সূরা ফাতিহা।</td>
+          </tr>
+          <tr>
+            <td><strong>আসর</strong></td>
+            <td>৮ রাকাত (বা ৪ ফরজ)</td>
+            <td>৪ সুন্নত (গায়রে মুয়াক্কাদাহ) + ৪ ফরজ</td>
+            <td>ফরজের ১ম-২য় রাকাতে কেরাত; ৩য়-৪র্থ রাকাতে শুধু সূরা ফাতিহা।</td>
+          </tr>
+          <tr>
+            <td><strong>মাগরিব</strong></td>
+            <td>৭ রাকাত</td>
+            <td>৩ ফরজ + ২ সুন্নত + ২ নফল</td>
+            <td>ফরজের ১ম-২য় রাকাতে কেরাত (জোরে/জেহরি); ৩য় রাকাতে শুধু সূরা ফাতিহা।</td>
+          </tr>
+          <tr>
+            <td><strong>ইশা</strong></td>
+            <td>১৭ রাকাত</td>
+            <td>৪ সুন্নত + ৪ ফরজ + ২ সুন্নত + ২ নফল + ৩ ওয়াজিব (বিতর) + ২ নফল</td>
+            <td>ফরজের ১ম-২য় রাকাতে কেরাত; ৩য়-৪র্থ রাকাতে শুধু সূরা ফাতিহা। বিতর-এর ৩ রাকাতেই কেরাত; ৩য় রাকাতে রুকুর আগে দোয়া কুনুত।</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ২. সম্পূর্ণ সানা -->
+    <section id="tab-sana" class="card hide">
+      <h2>সম্পূর্ণ সানা (তাকবীরে তাহরিমার পর)</h2>
+      <p class="muted">নামাজের প্রথম রাকাতে হাত বেঁধে প্রথমে সানা পড়তে হয়।</p>
+      <div class="ar">سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ</div>
+      <div class="box">
+        <strong>বাংলা উচ্চারণ:</strong> সুবহানাকা আল্লাহুম্মা ওয়া বিহামদিকা ওয়া তাবারাকাসমুকা ওয়া তাআলা জাদ্দুকা ওয়া লা ইলাহা গাইরুকা।<br/>
+        <strong>অর্থ:</strong> হে আল্লাহ! আমি আপনার প্রশংসাসহ পবিত্রতা ঘোষণা করছি, আপনার নাম বরকতময়, আপনার মর্যাদা সুউচ্চ এবং আপনি ছাড়া কোনো ইলাহ নেই।
+      </div>
+      <button class="btn" onclick="speak('সুবহানাকা আল্লাহুম্মা ওয়া বিহামদিকা ওয়া তাবারাকাসমুকা ওয়া তাআলা জাদ্দুকা ওয়া লা ইলাহা গাইরুকা। অর্থ: হে আল্লাহ, আমি আপনার প্রশংসাসহ পবিত্রতা ঘোষণা করছি।')">🔊 সানা ভয়েস শুনুন</button>
+    </section>
+
+    <!-- ৩. রাকাতে কী পড়তে হবে -->
+    <section id="tab-steps" class="card hide">
+      <h2>প্রতিটি রাকাতে ধাপে ধাপে যা পড়তে হবে</h2>
+      <div id="stepsList"></div>
+    </section>
+
+    <!-- ৪. ৬ কালেমা -->
+    <section id="tab-kalima" class="card hide">
+      <h2>৬ কালেমা</h2>
+      <div id="kalimaList"></div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn){
+      document.querySelectorAll("main > section").forEach(s => s.classList.add("hide"));
+      document.getElementById("tab-" + id).classList.remove("hide");
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function speak(text){
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "bn-BD";
+      speechSynthesis.speak(u);
+    }
+
+    const steps = [
+      { t:"১. নিয়ত ও তাকবীরে তাহরিমা", ar:"اَللّٰهُ اَكْبَرُ", bn:"আল্লাহু আকবার বলে হাত বাঁধুন।" },
+      { t:"২. সানা", ar:"سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ...", bn:"প্রথম রাকাতে সানা পড়ুন।" },
+      { t:"৩. আউযুবিল্লাহ ও বিসমিল্লাহ", ar:"أَعُوذُ بِاللّٰهِ... بِسْمِ اللّٰهِ...", bn:"কিরাতের আগে আউযুবিল্লাহ ও বিসমিল্লাহ পড়ুন।" },
+      { t:"৪. সূরা ফাতিহা ও অন্য সূরা", ar:"الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ", bn:"সূরা ফাতিহার পর অন্য সূরা/আয়াত মিলান (ফরজের ৩য়-৪র্থ রাকাতে শুধু ফাতিহা)।" },
+      { t:"৫. রুকু", ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ", bn:"কমপক্ষে ৩ বার 'সুবহানা রাব্বিয়াল আজিম' পড়ুন।" },
+      { t:"৬. রুকু থেকে ওঠা", ar:"سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ • رَبَّنَا لَكَ الْحَمْدُ", bn:"উঠে দাঁড়িয়ে বলুন।" },
+      { t:"৭. সিজদা", ar:"سُبْحَانَ رَبِّيَ الْأَعْلَى", bn:"প্রতি সিজদায় কমপক্ষে ৩ বার 'সুবহানা রাব্বিয়াল আলা' পড়ুন।" },
+      { t:"৮. তাশাহুদ (আত্তাহিয়্যাতু)", ar:"التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ...", bn:"বৈঠকে তাশাহুদ পড়ুন।" },
+      { t:"৯. দরুদ ও দোয়া মাসুরা", ar:"اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ... رَبَّنَا آتِنَا...", bn:"শেষ বৈঠকে দরুদ ও দোয়া মাসুরা পড়ুন।" },
+      { t:"১০. সালাম", ar:"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ", bn:"ডানে ও বামে সালাম ফিরিয়ে নামাজ শেষ করুন।" }
+    ];
+    document.getElementById("stepsList").innerHTML = steps.map(s => `
+      <div class="box">
+        <strong>${s.t}</strong>
+        <div class="ar">${s.ar}</div>
+        <div class="muted">${s.bn}</div>
+        <button class="btn" onclick="speak('${s.t}। ${s.bn}')">🔊 ভয়েস</button>
+      </div>
+    `).join("");
+
+    const kalimas = [
+      { n:"১. কালিমা তাইয়্যেবা", ar:"لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ", bn:"আল্লাহ ছাড়া কোনো ইলাহ নেই, মুহাম্মদ (সা.) আল্লাহর রাসূল।" },
+      { n:"২. কালিমা শাহাদাত", ar:"أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", bn:"আমি সাক্ষ্য দিচ্ছি যে আল্লাহ ছাড়া কোনো ইলাহ নেই এবং মুহাম্মদ (সা.) তাঁর বান্দা ও রাসূল।" },
+      { n:"৩. কালিমা তামজীদ", ar:"سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ", bn:"আল্লাহ পবিত্র ও মহিমাময়, সব প্রশংসা আল্লাহর, তিনি ছাড়া কোনো ইলাহ নেই এবং আল্লাহ সবচেয়ে বড়।" },
+      { n:"৪. কালিমা তাওহীদ", ar:"لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ...", bn:"আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক ও অদ্বিতীয়।" },
+      { n:"৫. কালিমা রদ্দে কুফর", ar:"اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا...", bn:"হে আল্লাহ! জেনে-বুঝে আপনার সাথে শিরক করা থেকে আমি আপনার আশ্রয় চাই।" },
+      { n:"৬. কালিমা ইসতিগফার", ar:"أَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ...", bn:"আমি আমার রব আল্লাহর কাছে সব গুনাহ থেকে ক্ষমা চাই।" }
+    ];
+    document.getElementById("kalimaList").innerHTML = kalimas.map(k => `
+      <div class="box">
+        <strong>${k.n}</strong>
+        <div class="ar">${k.ar}</div>
+        <div class="muted">${k.bn}</div>
+        <button class="btn" onclick="speak('${k.n}। ${k.bn}')">🔊 ভয়েস</button>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

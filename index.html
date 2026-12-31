@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>পাবনা কুরআন ও নামাজ হাব</title>
+  <style>
+    :root { --bg:#f4f7f5; --card:#fff; --ink:#122620; --muted:#4b635b; --brand:#0f6b4f; --brand2:#1b8a68; --line:#d7e5df; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; padding:24px 18px; }
+    header .wrap { max-width:980px; margin:0 auto; }
+    h1 { margin:0 0 6px; font-size:1.5rem; }
+    .sub { margin:0; opacity:.92; font-size:.95rem; }
+    main { max-width:980px; margin:20px auto; padding:0 16px 40px; display:grid; gap:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .card h2 { margin:0; font-size:1.08rem; color:var(--brand); }
+    .card p { margin:0; color:var(--muted); font-size:.9rem; line-height:1.5; }
+    .btn { display:inline-block; text-align:center; text-decoration:none; background:var(--brand); color:#fff; padding:9px 12px; border-radius:10px; font-weight:600; font-size:.9rem; border:0; cursor:pointer; }
+    .btn.sec { background:#e7f2ed; color:var(--brand); }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .times { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-top:10px; }
+    .tbox { background:#f0f7f4; border-radius:10px; padding:10px; text-align:center; }
+    .tbox strong { display:block; color:var(--brand); }
+    .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+    select { padding:7px 10px; border-radius:8px; border:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>আল কুরআন ও নামাজ হাব — পাবনা (রাজশাহী বিভাগ)</h1>
+      <p class="sub">কিবলা কোণ: ~২৭৭.৮° (উত্তর-পশ্চিম) • আলাদা ফাইল: সূরা ১১৪, আয়াত ৬,২৩৬, নামাজ শিক্ষা ও কমপ্লিট সিস্টেম</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="row">
+        <div>
+          <strong>আজকের নামাজের সময়সূচি (পাবনা, বাংলাদেশ)</strong>
+          <div id="hijri" style="color:var(--muted);font-size:.88rem;">লোড হচ্ছে...</div>
+        </div>
+        <select id="method" onchange="loadTimes()">
+          <option value="1" selected>করাচি (Hanafi/University)</option>
+          <option value="2">ISNA</option>
+          <option value="3">MWL</option>
+        </select>
+      </div>
+      <div class="times" id="times"></div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>১১৪টি সূরা</h2>
+        <p>সব ১১৪টি সূরার তালিকা, মাক্কী/মাদানী ফিল্টার, সার্চ ও ক্বারী অডিও প্লেয়ার।</p>
+        <a class="btn" href="surah-114.html">surah-114.html খুলুন</a>
+      </article>
+      <article class="card">
+        <h2>৬,২৩৬টি আয়াত</h2>
+        <p>লাইভ API থেকে সব আয়াত, বাংলা অনুবাদ, আরবি+বাংলা ভয়েস ও বুকমার্ক।</p>
+        <a class="btn" href="ayah-6236.html">ayah-6236.html খুলুন</a>
+      </article>
+      <article class="card">
+        <h2>নামাজ শিক্ষা (পাবনা)</h2>
+        <p>ধাপে ধাপে নামাজ, ৬ কালেমা, রাকাত তালিকা, তাসবীহ ও ভয়েস প্লে।</p>
+        <a class="btn" href="namaz-pabna.html">namaz-pabna.html খুলুন</a>
+      </article>
+      <article class="card">
+        <h2>সম্পূর্ণ সিস্টেম</h2>
+        <p>এক ফাইলেই সূরা, আয়াত, নামাজ শিক্ষা, অডিও প্লেয়ার ও পাবনার সময়সূচি।</p>
+        <a class="btn sec" href="complete-system.html">complete-system.html খুলুন</a>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const fallback = { Fajr:"05:18", Dhuhr:"12:04", Asr:"16:38", Maghrib:"17:24", Isha:"18:42" };
+    function renderTimes(t, dateStr){
+      document.getElementById("hijri").textContent = dateStr || "ফলব্যাক সময়সূচি (অফলাইন/API সীমা)";
+      const keys = [["Fajr","ফজর"],["Dhuhr","যোহর"],["Asr","আসর"],["Maghrib","মাগরিব"],["Isha","ইশা"]];
+      document.getElementById("times").innerHTML = keys.map(([k,bn])=>
+        `<div class="tbox"><span>${bn}</span><strong>${(t[k]||"").slice(0,5)}</strong></div>`
+      ).join("");
+    }
+    async function loadTimes(){
+      const m = document.getElementById("method").value;
+      try {
+        const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=Pabna&country=Bangladesh&method=${m}`);
+        const data = await res.json();
+        const d = data.data;
+        renderTimes(d.timings, `${d.date.readable} • ${d.date.hijri.date} হিজরি`);
+      } catch {
+        renderTimes(fallback, "");
+      }
+    }
+    loadTimes();
+  </script>
+</body>
+</html>
